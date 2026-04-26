@@ -13,8 +13,12 @@
 <body>
     <div class="container">
         <div>
+
             <h1 class="text-center">Danh sách công việc cần làm</h1>
-            <a th:href="@{/add}" class="btn btn-primary">Thêm mới</a>
+            <a th:href="@{/add}" class="btn btn-primary mb-3">Thêm mới</a>
+            <div th:if="${message}" class="alert alert-success mb-3">
+                <span th:text="${message}"></span>
+            </div>
             <table class="table table-bordered table-hover">
                 <thead class="table-dark">
                     <tr>
@@ -23,6 +27,7 @@
                         <th>Hạn</th>
                         <th>Trạng thái</th>
                         <th>Ưu tiên</th>
+                        <th>Hành động</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -41,6 +46,17 @@
                                   th:classappend="${todo.priorityClass}"
                                   th:text="${todo.priority}">
                             </span>
+                        </td>
+                        <td>
+                            <a th:href="@{/edit/{id}(id=${todo.id})}" class="btn btn-warning btn-sm">
+                                Sửa
+                            </a>
+
+                            <a th:href="@{/delete/{id}(id=${todo.id})}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Bạn có chắc muốn xóa?')">
+                                Xóa
+                            </a>
                         </td>
                     </tr>
                 </tbody>

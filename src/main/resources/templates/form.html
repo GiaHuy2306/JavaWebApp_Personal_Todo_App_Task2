@@ -16,6 +16,9 @@
 
         <form th:action="@{/add}" method = "post" th:object = "${todo}">
             <div class="mb-3">
+                <input type="hidden" th:field="*{id}">
+            </div>
+            <div class="mb-3">
                 <label class="form-lable">Nội dung</label>
                 <input class="form-control" type="text" id="content" name="content" th:field="*{content}">
                 <small class="text-danger" th:if = "${#fields.hasErrors('content')}" th:errors = "*{content}" ></small>
@@ -43,7 +46,9 @@
                 <small class="text-danger" th:if = "${#fields.hasErrors('priority')}" th:errors = "*{priority}" ></small>
             </div>
 
-            <button type="submit" class="btn btn-success">Lưu</button>
+            <button type="submit" class="btn btn-success">
+                <span th:text="${todo.id != null} ? 'Cập nhật' : 'Thêm'"></span>
+            </button>
             <a th:href="@{/}" class="btn btn-secondary">Quay lại</a>
         </form>
     </div>
